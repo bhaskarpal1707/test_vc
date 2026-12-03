@@ -1031,7 +1031,7 @@ main[hidden]{display:none}
 <footer class="cta">
   <div class="cta-top">
     <div class="cta-vid" id="ctaVid">
-      <video class="cta-bg" src="videos/footer_video.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+      <video class="cta-bg" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"><source src="videos/footer_video.webm" type="video/webm"><source src="videos/footer_video.mp4" type="video/mp4"></video>
       <h2 class="shiny">Have a story worth filming?<br>Let’s make it together.</h2>
     </div>
     <a class="pill blk" href="#/contact">Start a project</a>
@@ -1893,7 +1893,7 @@ route();
   const still=matchMedia("(prefers-reduced-motion:reduce)").matches;v.muted=true;
   const show=()=>box.classList.add("on");
   v.addEventListener("loadeddata",show);if(v.readyState>=2)show();
-  v.addEventListener("error",()=>box.classList.remove("on"));
+  const hide=()=>box.classList.remove("on");v.addEventListener("error",hide);const srcs=v.querySelectorAll("source");if(srcs.length)srcs[srcs.length-1].addEventListener("error",hide);
   if(still){v.removeAttribute("autoplay");v.pause();return}
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:"120px"}).observe(box);
 })();
