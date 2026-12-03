@@ -41,6 +41,7 @@
    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Reels & Ads","description":"Short-form edits built to stop the scroll."}},
    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Creative Direction","description":"From concept to final output."}}]}},
  {"@type":"WebSite","name":"A Vintage Creation","inLanguage":"en-IN","publisher":{"@id":"#studio"}},
+ {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What kind of videos does A Vintage Creation make?", "acceptedAnswer": {"@type": "Answer", "text": "Brand films and TV-style ads, Instagram reels and short-form content, music and album videos, short films and web series. We shape each one from creative direction through the edit and colour grade to the final export, so the story, rhythm and look all come from one team."}}, {"@type": "Question", "name": "How does a project work, from brief to final delivery?", "acceptedAnswer": {"@type": "Answer", "text": "It starts with a short call about your story, audience and deadline. You get a clear plan and quote, then we cut a first version, refine it with your feedback, grade the colour and finish the sound. Final files come in every format you need: 16:9, 9:16 and 1:1."}}, {"@type": "Question", "name": "How long does a typical project take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the footage and the format. Reels and short ads usually take a few days, brand films and music videos one to three weeks, and short films or web series are planned episode by episode. Tight launch date? Tell us early and we will plan the timeline around it."}}, {"@type": "Question", "name": "How much does it cost, and how do I get a quote?", "acceptedAnswer": {"@type": "Answer", "text": "Every project is priced on its scope: running time, amount of footage, grading depth and turnaround. Share your brief through the contact form or WhatsApp and we will send a clear, itemised quote, with no surprises once the work begins."}}, {"@type": "Question", "name": "Do you work with brands outside Kolkata?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We are based in Kolkata and work with brands and artists across India and abroad. Footage comes in over a shared drive, you review cuts on a private link with time-stamped notes, and we talk on a call whenever it helps."}}]},
  {"@type":"VideoObject","name":"A Vintage Creation - Showreel","description":"Showreel of brand films, ads and music videos edited and graded by A Vintage Creation.","thumbnailUrl":"https://img.youtube.com/vi/sN3ppVMniLs/maxresdefault.jpg","embedUrl":"https://www.youtube.com/embed/sN3ppVMniLs","contentUrl":"https://youtu.be/sN3ppVMniLs","uploadDate":"2024-01-01"}
 ]}
 </script>
@@ -49,7 +50,7 @@
 <link rel="preconnect" href="https://www.youtube-nocookie.com" />
 <link rel="preconnect" href="https://i.ytimg.com" />
 <link rel="dns-prefetch" href="https://docs.google.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#000;--red:#f00000;--text:#fafde9;--mute:#8a8a8a;--line:rgba(255,255,255,.14);--pad:clamp(14px,1.6vw,22px)}
@@ -485,6 +486,21 @@ body.nav-hide nav{transform:translateY(-110%);opacity:0;pointer-events:none}
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shiny 3.4s cubic-bezier(.45,.05,.35,1) infinite}
 @keyframes shiny{0%{background-position:100% 0}75%,100%{background-position:0% 0}}
 @media(prefers-reduced-motion:reduce){.cta h2.shiny{animation:none;background:none;-webkit-text-fill-color:#000;color:#000}}
+/* closing line on a full-width band of footage: straight top and bottom edges, the video loops silently behind the
+   heading. Once the video is actually showing, the heading turns cream (red shine kept) so it reads on the footage;
+   if the file is missing the band stays plain red with the black heading. */
+.cta-vid{position:relative;margin:0 calc(var(--pad) * -1) 26px;padding:clamp(26px,3.4vw,64px) var(--pad) clamp(22px,3vw,56px);overflow:hidden;isolation:isolate}
+.cta-vid .cta-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.cta-vid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
+  background:linear-gradient(270deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.38) 55%,rgba(0,0,0,.2) 100%),linear-gradient(rgba(240,0,0,.18),rgba(240,0,0,.18))}
+.cta-vid.on .cta-bg,.cta-vid.on::before{opacity:1}
+.cta-vid h2.shiny{margin-bottom:0}
+/* heading + button sit on the right side */
+.cta-top{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.cta-top .cta-vid{align-self:stretch;display:flex;justify-content:flex-end}
+.cta-top h2{margin-left:auto}
+.cta-vid.on h2.shiny{background-image:linear-gradient(118deg,#fafde9 0%,#fafde9 37%,#ef4444 47%,#ff6b6b 50%,#ef4444 53%,#fafde9 63%,#fafde9 100%)}
+@media(prefers-reduced-motion:reduce){.cta-vid.on h2.shiny{-webkit-text-fill-color:#fafde9;color:#fafde9}}
 
 /* ReactBits Logo Loop on the brand trails: JS-driven loop that eases to a stop under the cursor, can be dragged/flicked,
    logos scale up in full colour with their name underneath */
@@ -514,6 +530,50 @@ body.nav-hide nav{transform:translateY(-110%);opacity:0;pointer-events:none}
 @media(max-width:700px){.fgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.fgrid .fv{opacity:1;transform:none;transition:none}.fgrid .fv .vm{transition:filter .3s}.fgrid .fv:hover .vm{transform:none}}
 
+/* FAQ: ReactBits Side Rays behind (red light shafts from the top-left, drifting, leaning toward the cursor),
+   questions as an accordion that opens on hover (tap / click / keys too), one open at a time.
+   Hovering a question: ReactBits Thought Line, a breathing red sparkle and a light sweep across the words.
+   Text: ReactBits Variable Proximity, letters grow bolder as the cursor gets near (desktop only). */
+.faq{position:relative;padding-top:clamp(24px,3vw,56px);overflow-x:clip}
+.faq>:not(.faq-rays){position:relative;z-index:1}
+.faq-rays{position:absolute;left:0;right:0;top:-240px;bottom:0;width:100%;height:calc(100% + 240px);z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 14%,rgba(0,0,0,.7) 28%,#000 42%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 14%,rgba(0,0,0,.7) 28%,#000 42%,#000 72%,transparent 100%)}
+.faq-rays.on{opacity:1}
+.faq.norays{background:radial-gradient(60% 80% at 0% 18%,rgba(250,253,233,.07),rgba(250,253,233,.02) 45%,transparent 70%)}
+.faq-wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);margin-top:clamp(28px,3vw,56px)}
+.faq-list{grid-column:2;display:flex;flex-direction:column;gap:4px}
+.fq{border-radius:14px;border-bottom:1px solid var(--line);transition:background .5s cubic-bezier(.23,1,.32,1),border-color .4s}
+.fq.open{background:rgba(250,253,233,.045);border-bottom-color:transparent;box-shadow:inset 0 0 0 1px rgba(250,253,233,.05)}
+.fq-h{margin:0;font:inherit}
+.fq-q{width:100%;display:flex;align-items:center;gap:0;padding:clamp(16px,1.3vw,24px) clamp(14px,1.2vw,22px);background:none;border:0;color:var(--text);cursor:pointer;text-align:left;
+  font:400 clamp(16px,1.15vw,24px)/1.3 "Inter Tight",sans-serif;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
+.fq-t{flex:1;min-width:0}
+.vp .vw{display:inline-block;white-space:nowrap}
+.vp .vl{display:inline-block;font-variation-settings:"wght" var(--w,400)}
+.fq-x{position:relative;flex:none;width:14px;height:14px;margin-left:16px;opacity:.7;transition:transform .45s cubic-bezier(.23,1,.32,1),opacity .3s}
+.fq-x::before,.fq-x::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;border-radius:2px}
+.fq-x::after{transform:rotate(90deg)}
+.fq.open .fq-x{transform:rotate(135deg);opacity:1;color:var(--red)}
+/* thought line: sparkle grows in and breathes, a shimmer sweeps across the question */
+.fq-g{flex:none;display:inline-flex;width:0;height:1em;margin-right:0;opacity:0;color:var(--red);overflow:hidden;transition:width .45s cubic-bezier(.23,1,.32,1),margin .45s cubic-bezier(.23,1,.32,1),opacity .3s}
+.fq-g svg{width:1em;height:1em;flex:none;fill:currentColor}
+.fq-q:hover .fq-g,.fq-q:focus-visible .fq-g,.fq.open .fq-g{width:1em;margin-right:.55em;opacity:1}
+.fq-q:hover .fq-g svg,.fq.open .fq-g svg{animation:fqBreath 1.6s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes fqBreath{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1)}}
+.fq-q:hover .fq-t{background:linear-gradient(100deg,rgba(250,253,233,.55) 30%,#fff 50%,rgba(250,253,233,.55) 70%);background-size:250% 100%;background-position:125% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:fqShim 1.8s linear infinite}
+@keyframes fqShim{to{background-position:-125% 0}}
+/* answer: smooth height, then settles in from a soft blur */
+.fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.23,1,.32,1)}
+.fq.open .fq-a{grid-template-rows:1fr}
+.fq-in{min-height:0;overflow:hidden}
+.fq-in p{padding:0 calc(clamp(14px,1.2vw,22px) + 30px) clamp(18px,1.5vw,26px) calc(clamp(14px,1.2vw,22px) + 1.55em);max-width:72ch;color:rgba(250,253,233,.68);
+  font:300 clamp(14px,.95vw,19px)/1.6 "Inter Tight",sans-serif;opacity:0;filter:blur(3px);transform:translateY(-4px);transition:opacity .35s cubic-bezier(.23,1,.32,1),filter .35s,transform .45s cubic-bezier(.23,1,.32,1)}
+.fq.open .fq-in p{opacity:1;filter:blur(0);transform:none;transition-delay:.12s}
+.fq-in p .vl{font-variation-settings:"wght" var(--w,300)}
+@media(max-width:760px){.faq-wrap{grid-template-columns:1fr}.faq-list{grid-column:1}.fq-in p{padding-left:clamp(14px,1.2vw,22px);padding-right:clamp(14px,1.2vw,22px)}}
+@media(prefers-reduced-motion:reduce){.fq-q:hover .fq-t{animation:none;background:none;color:var(--text);-webkit-text-fill-color:currentColor}.fq-g svg{animation:none!important}.fq-in p{filter:none;transform:none}}
+
 /* portfolio: brand sidebar (ReactBits Line Sidebar) + type pills (ReactBits Pill Nav) + drift wall for "All" */
 .pfx{display:grid;grid-template-columns:minmax(150px,11.5vw) 1fr;gap:clamp(20px,2.2vw,44px);margin-top:40px;align-items:stretch}
 /* sidebar never outgrows the screen: with many brands the list scrolls inside it (soft fades show there is more),
@@ -528,6 +588,28 @@ body.nav-hide nav{transform:translateY(-110%);opacity:0;pointer-events:none}
 .lsb.ovf .lsb-more{opacity:.7}
 .pmain{min-width:0;display:flex;flex-direction:column}
 .pmain .dwall{flex:1 1 auto;min-height:min(72vh,760px)}
+/* type views (Short Film, Movie, Web Series ...): ReactBits Grid Motion. A tilted wall of tiles in 4 rows; the rows slide
+   in endless loops, alternating direction row by row, and can be dragged sideways like the brand trail. */
+.gmo{position:relative;height:min(72vh,760px);overflow:hidden;background:#000;border-radius:2px;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.pmain .gmo{flex:1 1 auto;min-height:min(72vh,760px)}
+.gm-in{position:absolute;left:50%;top:50%;width:172%;height:158%;transform:translate(-50%,-50%) rotate(-15deg);display:grid;grid-template-rows:repeat(4,1fr);gap:clamp(8px,1vw,16px)}
+.gm-row{display:flex;gap:clamp(8px,1vw,16px);will-change:transform}
+.gm-row>.gm-t{flex:none;width:var(--tw,16%)}
+.gmo{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}.gmo.dragging,.gmo.dragging .gm-t{cursor:grabbing}
+.gm-t img{-webkit-user-drag:none;pointer-events:none}
+.gm-t{position:relative;overflow:hidden;border-radius:8px;background:#121212;border:1px solid rgba(250,253,233,.08);cursor:pointer;outline:none;
+  transition:transform .7s cubic-bezier(.16,1,.3,1),border-color .5s,box-shadow .7s cubic-bezier(.16,1,.3,1)}
+.gm-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.8);transition:filter .6s,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.gm-t .fb{position:absolute;inset:0}
+.gm-t .gm-c{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;display:flex;justify-content:space-between;gap:8px;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;transform:translateY(6px);transition:opacity .5s,transform .7s cubic-bezier(.16,1,.3,1)}
+.gm-t:hover,.gm-t:focus-visible{border-color:rgba(240,0,0,.7);box-shadow:0 24px 60px -24px rgba(0,0,0,.9),0 0 36px -10px rgba(240,0,0,.5);z-index:1}
+.gm-t:hover img,.gm-t:focus-visible img{filter:none;transform:scale(1.06)}
+.gm-t:hover .gm-c,.gm-t:focus-visible .gm-c{opacity:1;transform:none}
+.gm-in:has(.gm-t:hover) .gm-t:not(:hover) img{filter:saturate(.7) brightness(.55)}
+.gm-t.tc .gm-c{display:none}
+@media(max-width:900px){.gmo,.pmain .gmo{height:60vh;min-height:0;flex:none}.gm-in{width:240%;height:145%}}
 .lsb-h{display:block;margin-bottom:14px}
 .lsb-list{list-style:none;margin:0;padding:0 0 0 34px;display:flex;flex-direction:column;gap:7px}
 .lsb-i{position:relative;--e:0}
@@ -785,6 +867,37 @@ main[hidden]{display:none}
   </div>
   <div class="orbit" id="orbit"><svg id="orbitSvg" aria-hidden="true"><path id="orbitPath"/></svg></div>
 </section>
+<section id="faq" class="faq" aria-labelledby="faqH">
+  <canvas class="faq-rays" id="faqRays" aria-hidden="true"></canvas>
+  <div class="split reveal">
+    <span class="mono">FAQ</span>
+    <h2 class="h" id="faqH">Questions we hear <span class="red">before every first cut.</span></h2>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-list" id="faqList">
+    <div class="fq">
+      <h3 class="fq-h"><button type="button" class="fq-q" id="fqq1" aria-expanded="false" aria-controls="fqa1"><span class="fq-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.4 7 7.5 9.5-5.1 2.5-7 4.9-7.5 9.5-.5-4.6-2.4-7-7.5-9.5 5.1-2.5 7-4.9 7.5-9.5z"/><path d="M19.5 2.8c.2 1.5.8 2.2 2.2 2.7-1.4.5-2 1.2-2.2 2.7-.2-1.5-.8-2.2-2.2-2.7 1.4-.5 2-1.2 2.2-2.7z"/></svg></span><span class="fq-t vp">What kind of videos does A Vintage Creation make?</span><span class="fq-x" aria-hidden="true"></span></button></h3>
+      <div class="fq-a" id="fqa1" role="region" aria-labelledby="fqq1"><div class="fq-in"><p class="vp">Brand films and TV-style ads, Instagram reels and short-form content, music and album videos, short films and web series. We shape each one from creative direction through the edit and colour grade to the final export, so the story, rhythm and look all come from one team.</p></div></div>
+    </div>
+    <div class="fq">
+      <h3 class="fq-h"><button type="button" class="fq-q" id="fqq2" aria-expanded="false" aria-controls="fqa2"><span class="fq-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.4 7 7.5 9.5-5.1 2.5-7 4.9-7.5 9.5-.5-4.6-2.4-7-7.5-9.5 5.1-2.5 7-4.9 7.5-9.5z"/><path d="M19.5 2.8c.2 1.5.8 2.2 2.2 2.7-1.4.5-2 1.2-2.2 2.7-.2-1.5-.8-2.2-2.2-2.7 1.4-.5 2-1.2 2.2-2.7z"/></svg></span><span class="fq-t vp">How does a project work, from brief to final delivery?</span><span class="fq-x" aria-hidden="true"></span></button></h3>
+      <div class="fq-a" id="fqa2" role="region" aria-labelledby="fqq2"><div class="fq-in"><p class="vp">It starts with a short call about your story, audience and deadline. You get a clear plan and quote, then we cut a first version, refine it with your feedback, grade the colour and finish the sound. Final files come in every format you need: 16:9, 9:16 and 1:1.</p></div></div>
+    </div>
+    <div class="fq">
+      <h3 class="fq-h"><button type="button" class="fq-q" id="fqq3" aria-expanded="false" aria-controls="fqa3"><span class="fq-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.4 7 7.5 9.5-5.1 2.5-7 4.9-7.5 9.5-.5-4.6-2.4-7-7.5-9.5 5.1-2.5 7-4.9 7.5-9.5z"/><path d="M19.5 2.8c.2 1.5.8 2.2 2.2 2.7-1.4.5-2 1.2-2.2 2.7-.2-1.5-.8-2.2-2.2-2.7 1.4-.5 2-1.2 2.2-2.7z"/></svg></span><span class="fq-t vp">How long does a typical project take?</span><span class="fq-x" aria-hidden="true"></span></button></h3>
+      <div class="fq-a" id="fqa3" role="region" aria-labelledby="fqq3"><div class="fq-in"><p class="vp">It depends on the footage and the format. Reels and short ads usually take a few days, brand films and music videos one to three weeks, and short films or web series are planned episode by episode. Tight launch date? Tell us early and we will plan the timeline around it.</p></div></div>
+    </div>
+    <div class="fq">
+      <h3 class="fq-h"><button type="button" class="fq-q" id="fqq4" aria-expanded="false" aria-controls="fqa4"><span class="fq-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.4 7 7.5 9.5-5.1 2.5-7 4.9-7.5 9.5-.5-4.6-2.4-7-7.5-9.5 5.1-2.5 7-4.9 7.5-9.5z"/><path d="M19.5 2.8c.2 1.5.8 2.2 2.2 2.7-1.4.5-2 1.2-2.2 2.7-.2-1.5-.8-2.2-2.2-2.7 1.4-.5 2-1.2 2.2-2.7z"/></svg></span><span class="fq-t vp">How much does it cost, and how do I get a quote?</span><span class="fq-x" aria-hidden="true"></span></button></h3>
+      <div class="fq-a" id="fqa4" role="region" aria-labelledby="fqq4"><div class="fq-in"><p class="vp">Every project is priced on its scope: running time, amount of footage, grading depth and turnaround. Share your brief through the contact form or WhatsApp and we will send a clear, itemised quote, with no surprises once the work begins.</p></div></div>
+    </div>
+    <div class="fq">
+      <h3 class="fq-h"><button type="button" class="fq-q" id="fqq5" aria-expanded="false" aria-controls="fqa5"><span class="fq-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.4 7 7.5 9.5-5.1 2.5-7 4.9-7.5 9.5-.5-4.6-2.4-7-7.5-9.5 5.1-2.5 7-4.9 7.5-9.5z"/><path d="M19.5 2.8c.2 1.5.8 2.2 2.2 2.7-1.4.5-2 1.2-2.2 2.7-.2-1.5-.8-2.2-2.2-2.7 1.4-.5 2-1.2 2.2-2.7z"/></svg></span><span class="fq-t vp">Do you work with brands outside Kolkata?</span><span class="fq-x" aria-hidden="true"></span></button></h3>
+      <div class="fq-a" id="fqa5" role="region" aria-labelledby="fqq5"><div class="fq-in"><p class="vp">Yes. We are based in Kolkata and work with brands and artists across India and abroad. Footage comes in over a shared drive, you review cuts on a private link with time-stamped notes, and we talk on a call whenever it helps.</p></div></div>
+    </div>
+    </div>
+  </div>
+</section>
 
 </main>
 <main data-page="projects" hidden>
@@ -800,6 +913,7 @@ main[hidden]{display:none}
       <div class="pnav" id="typeNav" role="group" aria-label="Filter by type"></div>
       <div class="pres" id="pres"></div>
       <div class="dwall" id="dwall" aria-label="All works"></div>
+      <div class="gmo" id="gmo" aria-label="Works of this type"></div>
       <div class="grid" id="grid"><p class="note">Loading works…</p></div>
     </div>
   </div>
@@ -915,8 +1029,11 @@ main[hidden]{display:none}
 
 </main>
 <footer class="cta">
-  <div>
-    <h2 class="shiny">Have a story worth filming?<br>Let’s make it together.</h2>
+  <div class="cta-top">
+    <div class="cta-vid" id="ctaVid">
+      <video class="cta-bg" src="videos/footer_video.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+      <h2 class="shiny">Have a story worth filming?<br>Let’s make it together.</h2>
+    </div>
     <a class="pill blk" href="#/contact">Start a project</a>
   </div>
   <div class="cta-bot">
@@ -999,9 +1116,10 @@ function workTile(w,i,cls){
   return {th,b};
 }
 function renderGrid(){
-  const list=filtered(),wall=fBrand==="all"&&fType==="all"&&list.length>3;
-  $("#dwall").style.display=wall?"":"none";$("#grid").style.display=wall?"none":"";
+  const list=filtered(),wall=fBrand==="all"&&fType==="all"&&list.length>3,gm=!wall&&fType!=="all"&&list.length>0;
+  $("#dwall").style.display=wall?"":"none";$("#gmo").style.display=gm?"":"none";$("#grid").style.display=wall||gm?"none":"";
   if(wall){if(window.dwallBuild)dwallBuild(list);return}
+  if(gm){if(window.gmBuild)gmBuild(list);return}
   if(!list.length){$("#grid").innerHTML=`<p class="note">No works match this filter yet. <button type="button" class="pclr mono" data-clear>Clear filters</button></p>`;return}
   $("#grid").innerHTML=list.map((w,i)=>{const {th,b}=workTile(w,i);
     const tag=b?`<div class="tag">${b.brand_image_url?`<img src="${esc(b.brand_image_url)}" alt="" onerror="this.remove()">`:""}${esc(b.brand_name)}</div>`:"";
@@ -1514,7 +1632,7 @@ new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){statsSeen
 /* "Start a project" and "Work with us" buttons: magnetic pull toward the cursor when it comes near, easing back when it leaves */
 (function(){
   if(!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  const els=[...document.querySelectorAll("a,button")].filter(e=>/^\s*(start a project|work with us)\s*$/i.test(e.textContent));
+  const els=[...document.querySelectorAll("a.pill,button.pill")].filter(e=>/^\s*(start a project|work with us)\s*$/i.test(e.textContent));
   const S=els.map(el=>{el.classList.add("mag");el.innerHTML=`<span class="mg-t">${el.innerHTML}</span>`;return{el,t:el.firstChild,x:0,y:0,tx:0,ty:0}});
   let mx=-1e4,my=-1e4,moved=false;addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;moved=true},{passive:true});addEventListener("scroll",()=>moved=true,{passive:true});
   (function f(){const m=moved;moved=false;S.forEach(o=>{if(!m&&Math.abs(o.tx-o.x)<.01&&Math.abs(o.ty-o.y)<.01)return;const r=o.el.getBoundingClientRect();
@@ -1769,6 +1887,104 @@ route();
   });
 })();
 
+/* footer band video: silent endless loop, only plays while on screen; reduced motion shows a still frame */
+(function(){
+  const box=$("#ctaVid"),v=box&&box.querySelector("video");if(!v)return;
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;v.muted=true;
+  const show=()=>box.classList.add("on");
+  v.addEventListener("loadeddata",show);if(v.readyState>=2)show();
+  v.addEventListener("error",()=>box.classList.remove("on"));
+  if(still){v.removeAttribute("autoplay");v.pause();return}
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:"120px"}).observe(box);
+})();
+
+/* FAQ: accordion (hover opens on desktop, like the reference; click / tap / keyboard everywhere) */
+(function(){
+  const list=$("#faqList");if(!list)return;
+  const items=[...list.querySelectorAll(".fq")],hover=matchMedia("(hover:hover) and (pointer:fine)").matches;let tOpen=0,tClose=0;
+  const set=(it,on)=>{it.classList.toggle("open",on);it.querySelector(".fq-q").setAttribute("aria-expanded",on)};
+  const only=it=>items.forEach(x=>set(x,x===it&&!!it));
+  items.forEach(it=>{it.querySelector(".fq-q").addEventListener("click",()=>only(it.classList.contains("open")?null:it));
+    if(hover){it.addEventListener("mouseenter",()=>{clearTimeout(tClose);clearTimeout(tOpen);tOpen=setTimeout(()=>only(it),110)});
+      it.addEventListener("mouseleave",()=>{clearTimeout(tOpen);tClose=setTimeout(()=>{if(!list.matches(":hover"))only(null)},260)})}});
+  if(hover)list.addEventListener("mouseleave",()=>{clearTimeout(tOpen);tClose=setTimeout(()=>only(null),260)});
+})();
+
+/* FAQ text: ReactBits Variable Proximity. Letters get bolder (Inter Tight variable weight axis) the closer the cursor;
+   gaussian falloff, eased per letter. Desktop with a mouse only; touch and reduced motion keep plain text. */
+(function(){
+  const sec=$("#faq");if(!sec||!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const els=[...sec.querySelectorAll(".vp")];
+  els.forEach(el=>{const t=el.textContent;el.setAttribute("aria-label",t);
+    el.innerHTML=t.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:`<span class="vw" aria-hidden="true">${[...w].map(c=>`<span class="vl">${c.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</span>`).join("")}</span>`).join("")});
+  const L=[...sec.querySelectorAll(".vl")].map(el=>({el,p:el.closest("p")?1:0,w:-1,cur:0,x:0,y:0}));
+  const R=130;let mx=-1e4,my=-1e4,dirty=true,run=false,last=0,inside=false;
+  const measure=()=>{L.forEach(o=>{const r=o.el.getBoundingClientRect();o.x=r.left+r.width/2;o.y=r.top+r.height/2;o.vis=r.width>0&&r.height>0});dirty=false};
+  function frame(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;if(dirty)measure();let moving=false;const k=1-Math.exp(-dt/.09);
+    L.forEach(o=>{let tg=0;if(inside&&o.vis){const d=Math.hypot(mx-o.x,my-o.y);if(d<R*1.6)tg=Math.exp(-2*(d/R)*(d/R))}
+      o.cur+=(tg-o.cur)*k;if(Math.abs(tg-o.cur)<.004)o.cur=tg;else moving=true;
+      const w=Math.round((o.p?300:400)+o.cur*(o.p?380:400));if(w!==o.w){o.w=w;o.el.style.setProperty("--w",w)}});
+    if(moving||inside)requestAnimationFrame(frame);else run=false}
+  const wake=()=>{if(!run){run=true;last=0;requestAnimationFrame(frame)}};
+  sec.addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;inside=true;dirty=true;wake()},{passive:true});
+  sec.addEventListener("pointerleave",()=>{inside=false;wake()});
+  addEventListener("scroll",()=>{dirty=true},{passive:true});addEventListener("resize",()=>{dirty=true});
+  sec.addEventListener("transitionend",()=>{dirty=true});
+})();
+
+/* FAQ background: ReactBits Side Rays (WebGL2 port of its shader) in the site's reds. Light shafts fan in from the
+   top-left, sway slowly, lean toward the cursor; half resolution, only while on screen; CSS glow if WebGL2 is missing. */
+(function(){
+  const sec=$("#faq"),cv=$("#faqRays");if(!cv)return;
+  const gl=cv.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:"low-power"});
+  if(!gl){sec.classList.add("norays");return}
+  const VS=`#version 300 es
+const vec2 c[3]=vec2[3](vec2(-1.,-1.),vec2(3.,-1.),vec2(-1.,3.));void main(){gl_Position=vec4(c[gl_VertexID],0.,1.);}`;
+  const FS=`#version 300 es
+precision highp float;uniform vec2 uR;uniform float uT,uReveal,uAim,uSway;uniform vec3 uFocus;out vec4 o;
+const vec3 cA=vec3(.98,.97,.9),cB=vec3(1.,.9,.8);const float BL=.4,INT=1.7,SP=.42,DEN=5.,SH=.45,FO=1.35,GLW=.5,DUST=.12,OP=.85;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=p-i,w=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),w.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),w.x),w.y);}
+float shafts(float u,float t,float s,float aa){float sw=(.4*sin(t*.31+s)+.24*sin(t*.17+s*2.3))*uSway;
+  float v=.7*n(vec2(u+sw+s,t*.3))+.3*n(vec2(u*2.4+sw*1.5+s*1.7,t*.45+3.));float wd=mix(.5,.1,SH);return mix(.05,1.,mix(smoothstep(.5-wd,.5+wd,v),.5,aa));}
+float motes(vec2 p,float cell,float t,float s){p+=vec2(t*.021,-t*.013)+s*7.31;vec2 g=p/cell,id=floor(g),f=g-id;float hh=h(id+s);if(hh>.22)return 0.;
+  vec2 ce=.25+.5*vec2(h(id+1.7+s),h(id+3.1+s));ce+=.1*vec2(sin(t*.7+hh*31.),cos(t*.6+hh*23.));float sz=mix(.016,.034,h(id+5.3+s)),e=length(fwidth(g))*.7;
+  return (1.-smoothstep(sz-e,sz+e,length(f-ce)))*(.55+.45*sin(t*1.9+hh*41.));}
+void main(){float asp=uR.x/uR.y;vec2 q=(gl_FragCoord.xy-.5*uR)/uR.y;q.x=-q.x;
+  vec2 src=vec2(asp*.5+.1,.62);float hd=-2.48+uAim+.035*sin(uT*.21)*uSway;vec2 v=q-src;float r=length(v);
+  float an=mod(atan(v.y,v.x)-hd+3.14159265,6.28318531)-3.14159265;float u=an*DEN,aa=smoothstep(.12,.45,fwidth(u)),off=SP*.22;
+  float fA=exp(-pow((an+off)/SP,2.)*1.4),fB=exp(-pow((an-off)/(SP*1.15),2.)*1.4),fc=1.+uFocus.z*exp(-pow((an-uFocus.x)/uFocus.y,2.));
+  float lA=fA*shafts(u,uT,0.,aa)*fc,lB=fB*shafts(u*.83,uT*.6,17.,aa)*fc,reach=1./(1.+pow(r/.4,FO));vec3 gc=mix(cA,cB,BL);
+  vec3 l=(cA*lA*(1.-BL)+cB*lB*BL)*2.*reach+gc*GLW*exp(-pow(r/.4,2.));
+  float sp=motes(q,.06,uT,0.)+.7*motes(q,.038,uT*.8,9.);l+=vec3(1.,.98,.93)*sp*(lA+lB)*reach*DUST*2.5;
+  l*=INT*(1.-smoothstep(uReveal*2.6-.45,uReveal*2.6,r))*smoothstep(0.,.35,uReveal);
+  float pk=max(l.r,max(l.g,l.b)),gr=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.;
+  float m=1.-exp(-pk);vec3 tn=l*(m/max(pk,1e-4));tn=mix(tn,vec3(m),smoothstep(.7,1.,m)*.55);tn*=mix(vec3(1.,.8,.75),vec3(1.),smoothstep(.02,.12,m));vec3 sh=clamp(tn*OP,0.,1.);float a=max(sh.r,max(sh.g,sh.b));
+  o=vec4(min(clamp(sh*a+gr,0.,1.),vec3(a)),a);}`;
+  const mk=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null};
+  const vs=mk(gl.VERTEX_SHADER,VS),fs=mk(gl.FRAGMENT_SHADER,FS);if(!vs||!fs){sec.classList.add("norays");return}
+  const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){sec.classList.add("norays");return}
+  gl.useProgram(pr);gl.bindVertexArray(gl.createVertexArray());
+  const U={};["uR","uT","uReveal","uAim","uSway","uFocus"].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let vis=false,run=false,last=0,time=Math.random()*100,reveal=still?1:0,W=1,H=1,px=0,py=0,inside=false,aim=0,av=0,fa=0,fs2=0;
+  const size=()=>{const r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);const k=Math.min(.6,Math.sqrt(1.1e6/(W*H)));
+    cv.width=Math.round(W*k);cv.height=Math.round(H*k);gl.viewport(0,0,cv.width,cv.height)};
+  const pAngle=()=>{let x=-(px-W/2)/H,y=(H/2-py)/H;const src=[W/H*.5+.1,.62];let a=Math.atan2(y-src[1],x-src[0])+2.48;a=((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a};
+  function frame(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    time+=dt*(still?0:1);if(reveal<1)reveal=Math.min(1,reveal+dt/1.6);
+    const tr=inside&&!still,pa=tr?pAngle():0,tg=tr?Math.max(-.45,Math.min(.45,pa))*.5:0,e=1-Math.exp(-dt*6);
+    if(tr)fa+=(Math.max(-.68,Math.min(.68,pa-aim))-fa)*e;fs2+=((tr?.5:0)-fs2)*e;av+=((tg-aim)*18-av*2*Math.sqrt(18))*dt;aim+=av*dt;
+    gl.uniform2f(U.uR,cv.width,cv.height);gl.uniform1f(U.uT,time);gl.uniform1f(U.uReveal,1-Math.pow(1-reveal,3));gl.uniform1f(U.uAim,aim);
+    gl.uniform1f(U.uSway,still?0:1);gl.uniform3f(U.uFocus,fa,Math.max(.06,.45*.25),fs2*1.4);gl.drawArrays(gl.TRIANGLES,0,3);
+    if(vis&&!still)requestAnimationFrame(frame);else run=false}
+  const wake=()=>{if(!run){run=true;last=0;requestAnimationFrame(frame)}};
+  new ResizeObserver(()=>{size();if(!run)requestAnimationFrame(frame)}).observe(sec);
+  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){cv.classList.add("on");wake()}}),{rootMargin:"80px"}).observe(sec);
+  sec.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;inside=true},{passive:true});
+  sec.addEventListener("pointerleave",()=>inside=false);
+})();
+
 /* featured videos: click to pause / play, off-screen ones paused, staggered fade-in */
 (function(){
   const box=$("#hgrid");if(!box)return;
@@ -1839,6 +2055,47 @@ route();
         let n=off[c]+vel[c]*dt;n=((n%meta[c])+meta[c])%meta[c];off[c]=n;el.style.transform=`translate3d(0,${(-n).toFixed(2)}px,0)`});
       else cols.forEach((el,c)=>el.style.transform=`translate3d(0,${(-off[c]).toFixed(2)}px,0)`)}
     requestAnimationFrame(f)})(performance.now());
+})();
+
+/* grid motion driver (type views): 4 tilted rows that loop endlessly in alternating directions (row 1 right to left,
+   row 2 left to right, ...). Press and drag sideways (mouse or finger) to push them like the brand trail: odd rows follow
+   the drag, even rows go the other way, release keeps a little inertia, then each row eases back to its own drift.
+   Vertical swipes still scroll the page; a tap opens the work, a drag never does. Hovering a tile slows the wall. */
+(function(){
+  const box=$("#gmo");if(!box)return;
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches,ROWS=4,SPEED=[58,50,64,54];
+  let list=[],rows=[],off=[],boost=[],P=1,vis=false,run=false,last=0,slow=1,hov=false,
+      down=false,drag=false,sx=0,sy=0,lx=0,lt=0,vel=0,blockClick=false,pid=null;
+  const sign=r=>r%2?1:-1,follow=r=>r%2?-1:1;
+  const layout=()=>{const inr=box.querySelector(".gm-in"),row=rows[0];if(!inr||!row)return;const cols=+box.style.getPropertyValue("--gc")||6,
+    G=parseFloat(getComputedStyle(row).columnGap)||12,tw=(inr.clientWidth-(cols-1)*G)/cols;box.style.setProperty("--tw",tw+"px");P=cols*(tw+G)};
+  window.gmBuild=l=>{list=l;const cols=innerWidth<=900?4:6;box.style.setProperty("--gc",cols);const n=list.length;
+    box.innerHTML=`<div class="gm-in">${Array.from({length:ROWS},(_,r)=>`<div class="gm-row">${[0,1,2].map(cp=>Array.from({length:cols},(_,c)=>{const i=(r*3+c)%n,w=list[i],t=workTile(w,i),m=cp===1;
+      return `<a class="gm-t${w.thumbnail_url?"":" tc"}" data-i="${i}" tabindex="${m?0:-1}"${m?` aria-label="${esc(w.title||"Untitled")}"`:` aria-hidden="true"`}>${t.th}<span class="gm-c"><span>${esc(w.title||"Untitled")}</span><span class="mono">${esc(w.brand_name||"")}</span></span></a>`}).join("")).join("")}</div>`).join("")}</div>`;
+    rows=[...box.querySelectorAll(".gm-row")];off=rows.map((_,r)=>r*97);boost=rows.map(()=>0);layout();place();wake()};
+  const place=()=>rows.forEach((el,r)=>{const x=-P+(((off[r]%P)+P)%P);el.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`});
+  function frame(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    slow+=((hov&&!down?.18:1)-slow)*(1-Math.exp(-dt/.35));
+    rows.forEach((_,r)=>{if(!drag){off[r]+=((still?0:sign(r)*SPEED[r]*slow)+boost[r])*dt;boost[r]*=Math.exp(-dt/.55);if(Math.abs(boost[r])<1)boost[r]=0}});
+    place();
+    if(vis&&box.style.display!=="none"&&(!still||down||boost.some(b=>b)))requestAnimationFrame(frame);else run=false}
+  const wake=()=>{if(!run){run=true;last=0;requestAnimationFrame(frame)}};
+  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)wake()})).observe(box);
+  new ResizeObserver(()=>{layout();place()}).observe(box);
+  box.addEventListener("pointerover",e=>{hov=!!e.target.closest(".gm-t")&&e.pointerType==="mouse"});
+  box.addEventListener("pointerleave",()=>{hov=false});
+  box.addEventListener("dragstart",e=>e.preventDefault());
+  box.addEventListener("pointerdown",e=>{if(e.button>0)return;down=true;drag=false;sx=lx=e.clientX;sy=e.clientY;lt=performance.now();vel=0;pid=e.pointerId;wake()});
+  box.addEventListener("pointermove",e=>{if(!down||e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!drag){if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)){drag=true;box.classList.add("dragging");try{box.setPointerCapture(pid)}catch(_){}}else if(Math.abs(dy)>10){down=false;return}else return}
+    const now=performance.now(),d=e.clientX-lx,dt=Math.max(1,now-lt);vel=vel*.6+(d/dt*1000)*.4;lx=e.clientX;lt=now;
+    rows.forEach((_,r)=>{off[r]+=d*follow(r)});place()});
+  const end=()=>{if(!down)return;down=false;if(drag){blockClick=true;setTimeout(()=>blockClick=false,60);const v=Math.max(-2600,Math.min(2600,vel));
+    rows.forEach((_,r)=>{boost[r]=v*follow(r)})}drag=false;box.classList.remove("dragging");wake()};
+  box.addEventListener("pointerup",end);box.addEventListener("pointercancel",end);box.addEventListener("lostpointercapture",end);
+  box.addEventListener("click",e=>{if(blockClick){e.preventDefault();e.stopPropagation();return}const t=e.target.closest(".gm-t");if(t)openLb(list[+t.dataset.i])},true);
+  box.addEventListener("keydown",e=>{const t=e.target.closest(".gm-t");if(t&&e.key==="Enter")openLb(list[+t.dataset.i])});
+  let rw=innerWidth;addEventListener("resize",()=>{if((rw>900)!==(innerWidth>900)&&list.length&&box.style.display!=="none")gmBuild(list);rw=innerWidth});
 })();
 
 /* slide commit driver */
