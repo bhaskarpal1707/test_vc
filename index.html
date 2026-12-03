@@ -469,7 +469,8 @@ body.nav-hide nav{transform:translateY(-110%);opacity:0;pointer-events:none}
 /* hero: tech-text overlay (letters turn into dashed outlines under the cursor) */
 #techCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 /* hero: social option wheel on the right edge */
-.owheel{position:absolute;right:calc(var(--pad) - 6px);top:50%;width:170px;height:190px;margin-top:-95px;z-index:4;outline:none;transition:opacity .5s}
+.owheel{position:absolute;right:calc(var(--pad) - 6px);top:50%;width:170px;height:190px;margin-top:-95px;z-index:4;outline:none;transition:opacity .5s;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.owheel.dragging,.owheel.dragging .ow-item{cursor:grabbing}.ow-item svg{pointer-events:none}
 .ow-item{position:absolute;right:0;top:50%;display:flex;align-items:center;gap:12px;color:var(--mute);transform-origin:right center;will-change:transform,opacity;white-space:nowrap;
   color:color-mix(in srgb,var(--text) calc(var(--p,0) * 100%),rgba(250,253,233,.45))}
 .ow-lb{font:400 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateX(6px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -940,7 +941,7 @@ main[hidden]{display:none}
   </div>
   <div class="ftrack" id="ftrack"><div class="fstage" id="fstage">
   <div class="founder">
-    <div class="fslot" id="fslot"><div class="fimg" id="founderFrame"><div class="fin" id="fin"><img id="founderImg" src="hero.PNG" alt="Mainak Paul, founder of Vintage Creation" /><div class="fdim"></div><div class="fcap" aria-hidden="true"><div><span class="mono">The founder</span><br><b>Mainak <span>Paul</span></b></div><span class="mono">Kolkata, India</span></div></div></div></div>
+    <div class="fslot" id="fslot"><div class="fimg" id="founderFrame"><div class="fin" id="fin"><img id="founderImg" src="images/hero.webp" onerror="this.onerror=null;this.src='hero.PNG'" alt="Mainak Paul, founder of Vintage Creation" /><div class="fdim"></div><div class="fcap" aria-hidden="true"><div><span class="mono">The founder</span><br><b>Mainak <span>Paul</span></b></div><span class="mono">Kolkata, India</span></div></div></div></div>
     <div class="fcopy" id="fcopy"><div class="fglow" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
       <div class="fi"><span class="mono">The founder</span><i class="fline"></i><h3 class="fname" style="font-size:clamp(26px,3vw,42px);font-weight:400;letter-spacing:-.03em;margin-top:12px"><span>Mainak <span class="red">Paul</span></span></h3></div>
       <q class="fi">Every frame should carry the weight of a feeling.</q>
@@ -1791,22 +1792,35 @@ route();
   const its=[...wh.querySelectorAll(".ow-item")],still=matchMedia("(prefers-reduced-motion:reduce)").matches,touch=!matchMedia("(hover:hover)").matches;
   /* turns slowly on its own (an endless loop of the icons); hovering an icon stops it and brings that one to the front,
      its name appears only then. Reduced motion: still. */
-  const n=its.length,SPEED=.12;let pos=1,v=still?0:SPEED,over=false,run=false,last=0,vis=true;
+  const n=its.length,SPEED=.23;let pos=1,v=still?0:SPEED,over=false,run=false,last=0,vis=true,down=false,drag=false,sy=0,ly=0,lt=0,dv=0,pid=null,block=false;
+  const rowH=()=>touch||innerWidth<=760?46:54;
   const wrap=d=>{d=((d%n)+n)%n;return d>n/2?d-n:d};
-  function layout(){const rowH=touch||innerWidth<=760?46:54,tilt=13*Math.PI/180,R=rowH/tilt;
+  function layout(){const rH=rowH(),tilt=13*Math.PI/180,R=rH/tilt;
     its.forEach((el,i)=>{const d=wrap(i-pos),ad=Math.abs(d),ang=d*tilt,y=R*Math.sin(ang),x=R*(1-Math.cos(ang));
       el.style.transform=`translate3d(${x.toFixed(2)}px,calc(${y.toFixed(2)}px - 50%),0) rotate(${(-ang*180/Math.PI).toFixed(2)}deg)`;
       el.style.opacity=Math.cos(Math.min(1,ad/(n/2))*Math.PI/2).toFixed(3);   /* 1 at the front, 0 exactly where it wraps */
       el.style.setProperty("--p",Math.max(0,1-Math.min(ad,1)).toFixed(3));el.classList.toggle("sel",ad<.5)})}
   function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    if(drag){layout();requestAnimationFrame(loop);return}
     const tv=still||over||!vis?0:SPEED;v+=(tv-v)*(1-Math.exp(-dt/.45));pos=(((pos+v*dt)%n)+n)%n;layout();
-    if(Math.abs(v)>1e-4||tv)requestAnimationFrame(loop);else run=false}
+    if(Math.abs(v)>1e-4||tv||down)requestAnimationFrame(loop);else run=false}
   const wake=()=>{if(!run){run=true;last=0;requestAnimationFrame(loop)}};
   wh.addEventListener("mouseenter",()=>{over=true});wh.addEventListener("mouseleave",()=>{over=false;wake()});
   its.forEach(el=>{el.addEventListener("mouseenter",()=>el.classList.add("hov"));el.addEventListener("mouseleave",()=>el.classList.remove("hov"));
     el.addEventListener("focus",()=>{over=true;el.classList.add("hov")});el.addEventListener("blur",()=>{over=false;el.classList.remove("hov");wake()})});
   wh.addEventListener("keydown",e=>{const c=Math.round(pos)%n;if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();its[(c+1)%n].focus()}else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();its[(c-1+n)%n].focus()}});
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)wake()})).observe(wh);
+  /* press and drag (mouse or finger) turns the wheel like the brand trail; release coasts, then the auto turn takes over.
+     A drag never opens a link; a plain click / tap still does. */
+  wh.addEventListener("dragstart",e=>e.preventDefault());
+  wh.addEventListener("pointerdown",e=>{if(e.button>0)return;down=true;drag=false;sy=ly=e.clientY;lt=performance.now();dv=0;pid=e.pointerId;wake()});
+  wh.addEventListener("pointermove",e=>{if(!down||e.pointerId!==pid)return;
+    if(!drag){if(Math.abs(e.clientY-sy)<6)return;drag=true;wh.classList.add("dragging");try{wh.setPointerCapture(pid)}catch(_){}}
+    const now=performance.now(),d=e.clientY-ly,dt=Math.max(1,now-lt),st=-d/rowH();pos=(((pos+st)%n)+n)%n;dv=dv*.6+(st/dt*1000)*.4;ly=e.clientY;lt=now});
+  const end=()=>{if(!down)return;down=false;if(drag){block=true;setTimeout(()=>block=false,60);v=Math.max(-6,Math.min(6,dv));if(touch)over=false}
+    drag=false;wh.classList.remove("dragging");wake()};
+  wh.addEventListener("pointerup",end);wh.addEventListener("pointercancel",end);wh.addEventListener("lostpointercapture",end);
+  addEventListener("click",e=>{if(block&&wh.contains(e.target)){e.preventDefault();e.stopPropagation()}},true);
   layout();addEventListener("resize",layout);
   /* the wheel belongs to the opening frame: it fades out as soon as the showreel zoom starts */
   const hero=$("#hero");const fade=()=>{const t=-hero.getBoundingClientRect().top/(innerHeight*.25);const o=Math.max(0,Math.min(1,1-t));wh.style.opacity=o;wh.style.pointerEvents=o<.3?"none":"";wh.style.visibility=o<=0?"hidden":""};
